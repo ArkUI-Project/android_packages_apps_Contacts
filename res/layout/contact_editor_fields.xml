@@ -19,13 +19,19 @@
 
     <LinearLayout
             android:id="@+id/kind_section_views"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/ark_group_outline"
+            android:clipToOutline="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
 
     <LinearLayout
-            style="@style/SelectableItem"
             android:id="@+id/more_fields"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginVertical="12dp"
+            android:background="@drawable/ark_single_row"
             android:focusable="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -35,15 +41,15 @@
              padding (start margin + icon width + end margin) for this to line up with the start
              of the edit fields. -->
         <TextView
-                android:background="?android:attr/selectableItemBackground"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/editor_min_line_item_height"
                 android:paddingStart="72dp"
+                android:paddingEnd="16dp"
                 android:gravity="center_vertical"
                 android:text="@string/editor_more_fields"
                 android:textAlignment="viewStart"
-                android:textColor="?android:attr/colorAccent"
+                android:textColor="@color/ark_primary"
                 android:textSize="@dimen/expanding_entry_card_title_text_size"/>
 
     </LinearLayout>
@@ -61,6 +67,7 @@
             android:textAllCaps="true"
             android:layout_marginStart="16dp"
             android:textAppearance="?attr/textAppearanceOverline"
+            android:textColor="@color/ark_secondary"
             android:singleLine="true"
             android:layout_marginBottom="24dp"
             android:textSize="11sp"
@@ -68,6 +75,9 @@
 
         <LinearLayout
             android:id="@+id/legacy_section_views"
+            android:layout_marginHorizontal="16dp"
+            android:background="@drawable/ark_group_outline"
+            android:clipToOutline="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />

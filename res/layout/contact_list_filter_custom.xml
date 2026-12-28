@@ -17,11 +17,15 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/CustomContactListFilterView"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:fillViewport="true">
 
     <ExpandableListView
         android:id="@android:id/list"
+        android:layout_marginHorizontal="16dp"
+        android:divider="@null"
+        android:listSelector="@android:color/transparent"
         android:layout_width="match_parent"
         android:layout_height="0dip"
         android:layout_weight="1"
@@ -29,7 +33,7 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dip"
+        android:layout_height="0dp"
         android:layout_marginLeft="16dip"
         android:layout_marginRight="16dip"
         android:layout_marginStart="16dip"

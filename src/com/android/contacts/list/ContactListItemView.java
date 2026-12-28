@@ -1339,15 +1339,11 @@ public class ContactListItemView extends ViewGroup
             mDeleteImageButton = new AppCompatImageButton(getContext());
             mDeleteImageButton.setImageResource(R.drawable.quantum_ic_cancel_vd_theme_24);
             mDeleteImageButton.setScaleType(ScaleType.CENTER);
-            mDeleteImageButton.setBackgroundColor(Color.TRANSPARENT);
+            mDeleteImageButton.setImageTintList(
+                    ColorStateList.valueOf(ContextCompat.getColor(getContext(), R.color.ark_error)));
+            mDeleteImageButton.setBackgroundResource(R.drawable.ark_circle_ripple);
             mDeleteImageButton.setContentDescription(
                     getResources().getString(R.string.description_delete_contact));
-            if (CompatUtils. isLollipopCompatible()) {
-                final TypedValue typedValue = new TypedValue();
-                getContext().getTheme().resolveAttribute(
-                        android.R.attr.selectableItemBackgroundBorderless, typedValue, true);
-                mDeleteImageButton.setBackgroundResource(typedValue.resourceId);
-            }
             addView(mDeleteImageButton);
         }
         // Reset onClickListener because after reloading the view, position might be changed.

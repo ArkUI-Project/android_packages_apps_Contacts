@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Center the key and its feedback within the toolbar's larger touch target. -->
+    <item android:width="40dp" android:height="40dp" android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/ark_key" />
+        </shape>
+    </item>
+    <item android:width="40dp" android:height="40dp" android:gravity="center"
+        android:drawable="@drawable/ark_circle_ripple" />
+</layer-list>

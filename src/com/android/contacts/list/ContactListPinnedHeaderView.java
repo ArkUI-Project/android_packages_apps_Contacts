@@ -18,7 +18,6 @@ package com.android.contacts.list;
 
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.graphics.Color;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
@@ -39,8 +38,6 @@ public class ContactListPinnedHeaderView extends TextView {
             return;
         }
         TypedArray a = getContext().obtainStyledAttributes(attrs, R.styleable.ContactListItemView);
-        int backgroundColor = a.getColor(
-                R.styleable.ContactListItemView_list_item_background_color, Color.WHITE);
         int textOffsetTop = a.getDimensionPixelSize(
                 R.styleable.ContactListItemView_list_item_text_offset_top, 0);
         int paddingStartOffset = a.getDimensionPixelSize(
@@ -50,7 +47,8 @@ public class ContactListPinnedHeaderView extends TextView {
         int widthIncludingPadding = paddingStartOffset + textWidth;
         a.recycle();
 
-        setBackgroundColor(backgroundColor);
+        // Mask the scrolling letter without painting over the outer corners of the card.
+        setBackgroundResource(R.drawable.ark_pinned_letter);
         setTextAppearance(getContext(), R.style.SectionHeaderStyle);
         setLayoutParams(new LayoutParams(widthIncludingPadding, LayoutParams.WRAP_CONTENT));
         setLayoutDirection(parent.getLayoutDirection());

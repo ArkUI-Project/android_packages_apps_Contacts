@@ -12,9 +12,9 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
-import android.graphics.drawable.GradientDrawable;
 import android.hardware.display.DisplayManager;
 import android.os.Trace;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.animation.PathInterpolatorCompat;
 import android.util.AttributeSet;
@@ -120,6 +120,7 @@ public class MultiShrinkScroller extends FrameLayout {
     private View mActionBarGradientView;
     private View mStartColumn;
     private int mHeaderTintColor;
+    private final int mAvatarColor;
     private int mMaximumHeaderHeight;
     private int mMinimumHeaderHeight;
     /**
@@ -184,12 +185,6 @@ public class MultiShrinkScroller extends FrameLayout {
 
     private final Interpolator mTextSizePathInterpolator =
             PathInterpolatorCompat.create(0.16f, 0.4f, 0.2f, 1);
-
-    private final int[] mGradientColors = new int[] {0,0x88000000};
-    private GradientDrawable mTitleGradientDrawable = new GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM, mGradientColors);
-    private GradientDrawable mActionBarGradientDrawable = new GradientDrawable(
-            GradientDrawable.Orientation.BOTTOM_TOP, mGradientColors);
 
     public interface MultiShrinkScrollerListener {
         void onScrolledOffBottom();
@@ -258,6 +253,7 @@ public class MultiShrinkScroller extends FrameLayout {
         mMaximumVelocity = configuration.getScaledMaximumFlingVelocity();
         mTransparentStartHeight = (int) getResources().getDimension(
                 R.dimen.quickcontact_starting_empty_height);
+        mAvatarColor = getResources().getColor(R.color.letter_tile_font_color);
         mToolbarElevation = getResources().getDimension(
                 R.dimen.quick_contact_toolbar_elevation);
         mIsTwoPanel = getResources().getBoolean(R.bool.quickcontact_two_panel);
@@ -322,9 +318,7 @@ public class MultiShrinkScroller extends FrameLayout {
         mPhotoView = (QuickContactImageView) findViewById(R.id.photo);
 
         mTitleGradientView = findViewById(R.id.title_gradient);
-        mTitleGradientView.setBackground(mTitleGradientDrawable);
         mActionBarGradientView = findViewById(R.id.action_bar_gradient);
-        mActionBarGradientView.setBackground(mActionBarGradientDrawable);
         mCollapsedTitleStartMargin = ((Toolbar) findViewById(R.id.toolbar)).getContentInsetStart();
 
         mPhotoTouchInterceptOverlay = findViewById(R.id.photo_touch_intercept_overlay);
@@ -1150,8 +1144,6 @@ public class MultiShrinkScroller extends FrameLayout {
         if (mIsTwoPanel && !mPhotoView.isBasedOffLetterTile()) {
             // When in two panel mode, UX considers photo tinting unnecessary for non letter
             // tile photos.
-            mTitleGradientDrawable.setAlpha(0xFF);
-            mActionBarGradientDrawable.setAlpha(0xFF);
             return;
         }
 
@@ -1169,10 +1161,9 @@ public class MultiShrinkScroller extends FrameLayout {
         mPhotoView.clearColorFilter();
         mColorMatrix.reset();
 
-        final int gradientAlpha;
         if (!mPhotoView.isBasedOffLetterTile()) {
             // Constants and equations were arbitrarily picked to choose values for saturation,
-            // whiteness, tint and gradient alpha. There were four main objectives:
+            // whiteness and tint. There were four main objectives:
             // 1) The transition period between the unmodified image and fully colored image should
             //    be very short.
             // 2) The tinting should be fully applied even before the background image is fully
@@ -1186,12 +1177,10 @@ public class MultiShrinkScroller extends FrameLayout {
             mColorMatrix.setSaturation(alpha);
             mColorMatrix.postConcat(alphaMatrix(alpha, Color.WHITE));
             mColorMatrix.postConcat(multiplyBlendMatrix(mHeaderTintColor, tint));
-            gradientAlpha = (int) (255 * alpha);
         } else if (mIsTwoPanel) {
             mColorMatrix.reset();
-            mColorMatrix.postConcat(alphaMatrix(DESIRED_INTERMEDIATE_LETTER_TILE_ALPHA,
-                    mHeaderTintColor));
-            gradientAlpha = 0;
+            mColorMatrix.postConcat(alphaMatrix(1f, ColorUtils.blendARGB(
+                    mAvatarColor, mHeaderTintColor, DESIRED_INTERMEDIATE_LETTER_TILE_ALPHA)));
         } else {
             // We want a function that has DESIRED_INTERMEDIATE_LETTER_TILE_ALPHA value
             // at the intermediate position and uses TILE_EXPONENT. Finding an equation
@@ -1205,15 +1194,12 @@ public class MultiShrinkScroller extends FrameLayout {
             float linearBeforeIntermediate = Math.max(1 - (1 - ratio) / intermediateRatio
                     / slowingFactor, 0);
             float colorAlpha = 1 - (float) Math.pow(linearBeforeIntermediate, TILE_EXPONENT);
-            mColorMatrix.postConcat(alphaMatrix(colorAlpha, mHeaderTintColor));
-            gradientAlpha = 0;
+            mColorMatrix.postConcat(alphaMatrix(1f,
+                    ColorUtils.blendARGB(mAvatarColor, mHeaderTintColor, colorAlpha)));
         }
 
         // TODO: remove re-allocation of ColorMatrixColorFilter objects (b/17627000)
         mPhotoView.setColorFilter(new ColorMatrixColorFilter(mColorMatrix));
-
-        mTitleGradientDrawable.setAlpha(gradientAlpha);
-        mActionBarGradientDrawable.setAlpha(gradientAlpha);
 
         Trace.endSection();
     }

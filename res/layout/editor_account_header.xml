@@ -20,10 +20,12 @@
         android:id="@+id/account_header_container"
         android:layout_height="wrap_content"
         android:layout_width="match_parent"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
         android:minHeight="@dimen/editor_min_line_item_height"
+        android:background="@drawable/ark_single_row"
         android:orientation="horizontal"
-        android:paddingBottom="@dimen/editor_name_top_margin"
-        >
+        android:paddingEnd="8dp">
 
 
     <ImageView
@@ -67,15 +69,13 @@
     <ImageView
         android:id="@+id/account_expander_icon"
         android:src="@drawable/quantum_ic_expand_more_vd_theme_24"
-        android:tint="@color/quantum_black_secondary_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:tint="@color/ark_secondary"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/ark_circle_ripple"
         android:layout_gravity="center_vertical|end"
         android:layout_alignParentEnd="true"
         android:contentDescription="@string/show_more_content_description"
-        android:paddingStart="@dimen/editor_round_button_padding_left"
-        android:paddingEnd="@dimen/editor_round_button_padding_right"
-        android:paddingTop="@dimen/editor_round_button_padding_top"
-        android:paddingBottom="@dimen/editor_round_button_padding_bottom"
+        android:padding="12dp"
         android:visibility="gone"/>
 </LinearLayout>

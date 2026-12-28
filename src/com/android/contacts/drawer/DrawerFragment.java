@@ -207,7 +207,7 @@ public class DrawerFragment extends Fragment implements AccountsListener {
         root.setOnApplyWindowInsetsListener(new WindowInsetsListener());
         root.setForegroundGravity(Gravity.TOP | Gravity.FILL_HORIZONTAL);
 
-        mScrimDrawable = new ScrimDrawable();
+        mScrimDrawable = new ScrimDrawable(getResources().getColor(R.color.ark_page));
         root.setForeground(mScrimDrawable);
 
         return contentView;
@@ -327,12 +327,13 @@ public class DrawerFragment extends Fragment implements AccountsListener {
         }
     }
 
-    private void applyTopInset(int insetTop) {
+    private void applySystemBarInsets(WindowInsets insets) {
+        final int insetTop = insets.getSystemWindowInsetTop();
         // set height of the scrim
         mScrimDrawable.setIntrinsicHeight(insetTop);
-        mDrawerListView.setPadding(mDrawerListView.getPaddingLeft(),
-                insetTop, mDrawerListView.getPaddingRight(),
-                mDrawerListView.getPaddingBottom());
+        final int margin = getResources().getDimensionPixelSize(R.dimen.drawer_side_padding);
+        mDrawerListView.setPadding(margin + insets.getSystemWindowInsetLeft(), insetTop,
+                margin + insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
     }
 
     public interface DrawerFragmentListener {
@@ -350,8 +351,7 @@ public class DrawerFragment extends Fragment implements AccountsListener {
     private class WindowInsetsListener implements View.OnApplyWindowInsetsListener {
         @Override
         public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
-            final int insetTop = insets.getSystemWindowInsetTop();
-            applyTopInset(insetTop);
+            applySystemBarInsets(insets);
             return insets;
         }
     }

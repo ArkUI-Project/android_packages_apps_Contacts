@@ -29,6 +29,8 @@
         android:background="@color/navigation_drawer_background_color"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/drawer_side_padding"
+        android:listSelector="@android:color/transparent"
+        android:clipToPadding="true"
         android:divider="@null" />
 </FrameLayout>

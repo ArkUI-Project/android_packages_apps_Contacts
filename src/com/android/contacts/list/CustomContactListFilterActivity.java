@@ -602,6 +602,8 @@ public class CustomContactListFilterActivity extends Activity implements
                     : R.color.account_filter_text_color);
             text1.setTextColor(textColor);
             text2.setTextColor(textColor);
+            convertView.setBackgroundResource(isExpanded && getChildrenCount(groupPosition) > 0
+                    ? R.drawable.ark_first_row : R.drawable.ark_single_row);
 
             return convertView;
         }
@@ -635,6 +637,9 @@ public class CustomContactListFilterActivity extends Activity implements
                 text1.setText(R.string.display_more_groups);
                 text2.setVisibility(View.GONE);
             }
+
+            convertView.setBackgroundResource(isLastChild
+                    ? R.drawable.ark_last_row : R.drawable.ark_row);
 
             // Show divider at bottom only for the last child.
             final View dividerBottom = convertView.findViewById(R.id.adapter_divider_bottom);

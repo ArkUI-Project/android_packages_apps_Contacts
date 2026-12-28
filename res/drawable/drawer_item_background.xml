@@ -13,10 +13,7 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-
-
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-  <item android:state_activated="true"
-        android:drawable="@color/drawer_selected_color"/>
-  <item android:drawable="@drawable/ripple_background" />
+    <item android:state_activated="true" android:drawable="@drawable/ripple_background" />
+    <item android:drawable="@drawable/ark_single_row" />
 </selector>

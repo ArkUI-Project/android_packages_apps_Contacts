@@ -24,6 +24,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -596,15 +598,20 @@ public class ExpandingEntryCardView extends CardView {
                 mTitleTextView.setTextColor(mThemeColor);
             }
 
-            // Entry icons
+            // Keep the call action distinct from the other contact methods.
             if (mEntries != null) {
+                final ColorFilter callColor = new PorterDuffColorFilter(
+                        getResources().getColor(R.color.call_arrow_green), PorterDuff.Mode.SRC_ATOP);
                 for (List<Entry> entryList : mEntries) {
                     for (Entry entry : entryList) {
                         if (entry.shouldApplyColor()) {
                             Drawable icon = entry.getIcon();
                             if (icon != null) {
                                 icon.mutate();
-                                icon.setColorFilter(mThemeColorFilter);
+                                final Intent intent = entry.getIntent();
+                                icon.setColorFilter(intent != null
+                                        && Intent.ACTION_CALL.equals(intent.getAction())
+                                        ? callColor : mThemeColorFilter);
                             }
                         }
                         Drawable alternateIcon = entry.getAlternateIcon();
@@ -615,7 +622,10 @@ public class ExpandingEntryCardView extends CardView {
                         Drawable thirdIcon = entry.getThirdIcon();
                         if (thirdIcon != null && entry.shouldApplyThirdIconColor()) {
                             thirdIcon.mutate();
-                            thirdIcon.setColorFilter(mThemeColorFilter);
+                            final Intent intent = entry.getThirdIntent();
+                            thirdIcon.setColorFilter(entry.getThirdAction() == Entry.ACTION_CALL_WITH_SUBJECT
+                                    || (intent != null && Intent.ACTION_CALL.equals(intent.getAction()))
+                                    ? callColor : mThemeColorFilter);
                         }
                     }
                 }
@@ -683,8 +693,8 @@ public class ExpandingEntryCardView extends CardView {
         }
 
         if (entry.getIntent() == null && entry.getEntryContextMenuInfo() == null) {
-            // Remove the click effect
-            view.setBackground(null);
+            // Keep the row surface without the click effect.
+            view.setBackgroundResource(R.drawable.ark_row_surface);
         }
 
         // If only the header is visible, add a top margin to match icon's top margin.

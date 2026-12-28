@@ -21,6 +21,8 @@
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="@dimen/editor_min_line_item_height"
+        android:background="@drawable/ark_row_surface"
         android:orientation="horizontal">
 
     <ImageView

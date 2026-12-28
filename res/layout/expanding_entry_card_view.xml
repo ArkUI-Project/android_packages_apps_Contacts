@@ -21,7 +21,12 @@
 
     <TextView
         android:id="@+id/title"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
+        android:background="@drawable/ark_row_surface"
+        android:textColor="@color/ark_primary"
+        android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
+        android:minHeight="66dp"
+        android:gravity="start|center_vertical"
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:lines="1"

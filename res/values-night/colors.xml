@@ -4,15 +4,29 @@
  * Copyright (C) 2020 The LineageOS Project
 -->
 <resources>
-    <!-- Background color of pinned header items. -->
-    <color name="list_item_pinned_header_color">@*android:color/system_neutral1_900</color>
+    <color name="ark_page">@android:color/system_surface_container_dark</color>
+    <color name="ark_card">@android:color/system_surface_bright_dark</color>
+    <color name="ark_key">@android:color/system_surface_container_highest_dark</color>
+    <color name="ark_text">@android:color/system_on_surface_dark</color>
+    <color name="ark_secondary">@android:color/system_on_surface_variant_dark</color>
+    <color name="ark_primary">@android:color/system_primary_dark</color>
+    <color name="ark_action">@android:color/system_primary_container_dark</color>
+    <color name="ark_on_action">@android:color/system_on_primary_container_dark</color>
+    <color name="ark_selected">@android:color/system_secondary_container_dark</color>
+    <color name="ark_on_selected">@android:color/system_on_secondary_container_dark</color>
+    <color name="ark_on_primary">@android:color/system_on_primary_dark</color>
+    <color name="ark_error">@android:color/system_error_dark</color>
+    <color name="ark_on_call">@color/ark_page</color>
+    <bool name="ark_light_bars">false</bool>
 
-    <!-- Color of contact name in list. -->
-    <color name="contact_list_name_text_color">#dadada</color>
-
-    <!-- Color of the background of the contact detail and editor pages -->
-    <color name="background_primary">@*android:color/system_neutral1_900</color>
-    <color name="contact_all_list_background_color">@*android:color/system_neutral1_900</color>
-
-    <color name="fab_color">@android:color/system_accent1_100</color>
+    <array name="letter_tile_colors">
+        <item>@color/ark_primary</item>
+        <item>@android:color/system_secondary_dark</item>
+        <item>@android:color/system_tertiary_dark</item>
+    </array>
+    <array name="letter_tile_colors_dark">
+        <item>@color/ark_on_primary</item>
+        <item>@android:color/system_on_secondary_dark</item>
+        <item>@android:color/system_on_tertiary_dark</item>
+    </array>
 </resources>

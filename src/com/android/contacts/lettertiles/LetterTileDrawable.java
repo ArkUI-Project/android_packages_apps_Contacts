@@ -24,6 +24,8 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Paint.Align;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.AdaptiveIconDrawable;
@@ -48,6 +50,7 @@ public class LetterTileDrawable extends Drawable {
     private static TypedArray sColors;
     private static int sDefaultColor;
     private static int sTileFontColor;
+    private static ColorFilter sAvatarTint;
     private static float sLetterToTileRatio;
     private static Bitmap DEFAULT_PERSON_AVATAR;
     private static Bitmap DEFAULT_BUSINESS_AVATAR;
@@ -76,10 +79,16 @@ public class LetterTileDrawable extends Drawable {
     private Character mLetter = null;
 
     public LetterTileDrawable(final Resources res) {
-        if (sColors == null) {
+        // Re-resolve the palette if the process survives a day/night or wallpaper change.
+        final int defaultColor = res.getColor(R.color.letter_tile_default_color);
+        final int fontColor = res.getColor(R.color.letter_tile_font_color);
+        if (sColors == null || defaultColor != sDefaultColor || fontColor != sTileFontColor) {
             sColors = res.obtainTypedArray(R.array.letter_tile_colors);
-            sDefaultColor = res.getColor(R.color.letter_tile_default_color);
-            sTileFontColor = res.getColor(R.color.letter_tile_font_color);
+            sDefaultColor = defaultColor;
+            sTileFontColor = fontColor;
+            sAvatarTint = new PorterDuffColorFilter(fontColor, PorterDuff.Mode.SRC_IN);
+        }
+        if (DEFAULT_PERSON_AVATAR == null) {
             sLetterToTileRatio = res.getFraction(R.dimen.letter_to_tile_ratio, 1, 1);
             DEFAULT_PERSON_AVATAR = BitmapFactory.decodeResource(res,
                     R.drawable.ic_person_avatar);
@@ -132,7 +141,9 @@ public class LetterTileDrawable extends Drawable {
         sPaint.setAntiAlias(true);
         sPaint.setAlpha(ALPHA);
 
+        sPaint.setColorFilter(sAvatarTint);
         canvas.drawBitmap(bitmap, sRect, destRect, sPaint);
+        sPaint.setColorFilter(null);
     }
 
     private void drawLetterTile(final Canvas canvas) {

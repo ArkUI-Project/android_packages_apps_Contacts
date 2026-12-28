@@ -27,9 +27,9 @@
         android:minHeight="@dimen/contact_filter_list_item_height"
         android:gravity="center_vertical"
         android:paddingLeft="@dimen/contact_filter_list_item_padding_start"
-        android:paddingRight="?android:attr/scrollbarSize"
+        android:paddingRight="16dp"
         android:paddingStart="@dimen/contact_filter_list_item_padding_start"
-        android:paddingEnd="?android:attr/scrollbarSize">
+        android:paddingEnd="16dp">
 
         <RelativeLayout
             android:layout_width="wrap_content"
@@ -84,7 +84,7 @@
     <View
         android:id="@+id/adapter_divider_bottom"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="0dp"
         android:background="@color/custom_filter_divider" />
 
 </LinearLayout>

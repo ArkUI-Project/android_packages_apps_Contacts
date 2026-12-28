@@ -64,6 +64,7 @@ public class HeaderEntryContactListAdapter extends DefaultContactListAdapter {
             } else {
                 itemView = (ContactListItemView) convertView;
             }
+            itemView.setBackgroundResource(R.drawable.ark_single_row);
             itemView.setDrawableResource(R.drawable.quantum_ic_person_add_vd_theme_24);
             itemView.setDisplayName(getContext().getResources().getString(
                     R.string.header_entry_contact_list_adapter_header_title));

@@ -148,8 +148,6 @@ public class ActionBarAdapter implements OnCloseListener {
                 /* attachToRoot = */ false);
         mSearchContainer.setVisibility(View.VISIBLE);
         mToolbar.addView(mSearchContainer);
-        mSearchContainer.setBackgroundColor(mActivity.getResources().getColor(
-                R.color.searchbox_background_color));
         mSearchView = (EditText) mSearchContainer.findViewById(R.id.search_view);
         mSearchView.setHint(mActivity.getString(mSearchHintResId));
         mSearchView.addTextChangedListener(new SearchTextWatcher());
@@ -460,14 +458,8 @@ public class ActionBarAdapter implements OnCloseListener {
                             final ImageView overflow = (ImageView) view;
 
                             // Update the overflow image color.
-                            final int iconColor;
-                            if (mSelectionMode) {
-                                iconColor = mActivity.getResources().getColor(
-                                        R.color.actionbar_color_grey_solid);
-                            } else {
-                                iconColor = mActivity.getResources().getColor(
-                                        R.color.actionbar_text_color);
-                            }
+                            final int iconColor = mActivity.getResources().getColor(
+                                    R.color.actionbar_icon_color);
                             overflow.setImageTintList(ColorStateList.valueOf(iconColor));
                         }
 

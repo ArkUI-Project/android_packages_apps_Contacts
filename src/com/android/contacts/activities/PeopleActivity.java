@@ -418,7 +418,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         if (Log.isLoggable(Constants.PERFORMANCE_TAG, Log.DEBUG)) {
             Log.d(Constants.PERFORMANCE_TAG, "PeopleActivity.onCreate finish");
         }
-        getWindow().setBackgroundDrawable(null);
     }
 
     @SuppressWarnings("MissingSuperCall") // TODO: Fix me
@@ -925,6 +924,8 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         final String message = getString(R.string.groupDeletedToast);
 
         final Snackbar snackbar = Snackbar.make(mLayoutRoot, message, length)
+                .setBackgroundTint(ContextCompat.getColor(this, R.color.snackbar_background))
+                .setTextColor(ContextCompat.getColor(this, R.color.ark_text))
                 .setAction(R.string.undo, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -1041,7 +1042,7 @@ public class PeopleActivity extends AppCompatContactsActivity implements
     // Reset toolbar and status bar color to Contacts theme color.
     private void resetToolBarStatusBarColor() {
         findViewById(R.id.toolbar_frame).setBackgroundColor(
-                ContextCompat.getColor(this, R.color.primary_color));
+                ContextCompat.getColor(this, R.color.actionbar_background_color));
         updateStatusBarBackground(ContextCompat.getColor(this, R.color.primary_color_dark));
     }
 
