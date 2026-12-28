@@ -16,7 +16,7 @@
 
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android"
     android:opacity="opaque">
-    <item android:drawable="@color/background_material_dark" />
+    <item android:drawable="@color/ark_page" />
     <item
         android:id="@+id/launchscreens_product_logo"
         android:bottom="@dimen/launchscreens_product_logo_bottom">

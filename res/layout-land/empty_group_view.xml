@@ -30,6 +30,8 @@
         android:paddingTop="@dimen/empty_group_view_image_padding_top"
         android:scaleType="centerInside"
         android:adjustViewBounds="true"
+        android:tintMode="multiply"
+        android:tint="@color/ark_action"
         android:src="@drawable/label_empty"/>
 
     <LinearLayout

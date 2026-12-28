@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clip dynamic groups of rows to the same outline as quick-contact cards. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/ark_page" />
+    <corners android:radius="@dimen/expanding_entry_card_card_corner_radius" />
+</shape>

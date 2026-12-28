@@ -22,10 +22,11 @@
     android:id="@+id/collapsed_suggestion_card">
 
     <LinearLayout
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_width="match_parent"
         android:orientation="horizontal"
         android:clickable="true"
+        android:background="@drawable/ark_single_row"
         android:id="@+id/collapsed_suggestion_header">
 
         <ImageView
@@ -47,10 +48,11 @@
                 android:singleLine="true"
                 android:ellipsize="end"
                 android:textAlignment="viewStart"
-                android:paddingTop="@dimen/quickcontact_collapse_text_padding"/>
+                android:layout_gravity="center_vertical"/>
 
         <ImageView
                 android:src="@drawable/quantum_ic_expand_more_vd_theme_24"
+                android:tint="@color/ark_secondary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical|end"
@@ -59,6 +61,6 @@
                 android:paddingEnd="@dimen/editor_round_button_padding_right"
                 android:paddingTop="@dimen/editor_round_button_padding_top"
                 android:paddingBottom="@dimen/editor_round_button_padding_bottom"/>
-    </LinearLayout>>
+    </LinearLayout>
 
 </androidx.cardview.widget.CardView>

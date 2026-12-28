@@ -29,26 +29,33 @@
         android:layout_height="match_parent"
         android:background="@drawable/item_background_material_dark" />
 
-    <!-- Overlays/gradients that can be used to make white text/buttons visible -->
+    <!-- The scroller sizes the title backdrop to the measured text. Extend the surface
+         over its bottom margin without scaling it with multi-line names. -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/quickcontact_title_initial_margin"
+        android:layout_gravity="bottom"
+        android:background="@color/ark_page" />
     <View
         android:id="@+id/title_gradient"
+        android:layout_marginBottom="@dimen/quickcontact_title_initial_margin"
+        android:background="@color/ark_page"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom" />
     <View
         android:id="@+id/action_bar_gradient"
+        android:background="@color/ark_page"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top" />
 
-    <!-- Need to set a non null background on Toolbar in order for MenuItem ripples to be drawn on
-         this view, instead of another. This will *not* cause an additional draw since the
-         background is transparent.-->
     <Toolbar
         android:layout_width="wrap_content"
         android:layout_gravity="end|top"
         android:layout_height="?android:attr/actionBarSize"
-        android:background="#00000000"
+        android:background="@color/ark_page"
+        android:elevation="0dp"
         android:id="@+id/toolbar"/>
 
 </merge>

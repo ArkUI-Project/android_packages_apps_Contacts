@@ -23,9 +23,9 @@
     <!-- Initial height of transparent space above QuickContacts -->
     <dimen name="quickcontact_starting_empty_height">150dp</dimen>
     <!-- Initial size of QuickContact's title size -->
-    <dimen name="quickcontact_maximum_title_size">32dp</dimen>
+    <dimen name="quickcontact_maximum_title_size">28sp</dimen>
     <!-- Initial size of QuickContact's phonetic name size -->
-    <dimen name="quickcontact_maximum_phonetic_name_size">28dp</dimen>
+    <dimen name="quickcontact_maximum_phonetic_name_size">20sp</dimen>
     <!-- When QC is uncollapsed, the title has this much margin on its left and right. -->
     <dimen name="quickcontact_title_initial_margin">16dp</dimen>
     <!-- When QC is uncollapsed, the title has this much margin on its bottom -->
@@ -61,7 +61,7 @@
 
     <!-- Minimum height of a row in the Editor. This is the target height for editor "rows",
         including the "More fields" button/row. -->
-    <dimen name="editor_min_line_item_height">54dp</dimen>
+    <dimen name="editor_min_line_item_height">66dp</dimen>
 
     <!-- The height and width of the delete button should be the same size as an editor row -->
     <dimen name="editor_delete_button_size">@dimen/editor_min_line_item_height</dimen>
@@ -118,16 +118,16 @@
     <dimen name="contact_filter_header_min_height">24dip</dimen>
 
     <!-- Margins for ExpandingEntryCardView -->
-    <dimen name="expanding_entry_card_marginStartEnd">8dp</dimen>
+    <dimen name="expanding_entry_card_marginStartEnd">16dp</dimen>
     <dimen name="expanding_entry_card_marginBottom">12dp</dimen>
 
     <!-- Top margin for the communication card, used to add space from header. -->
-    <dimen name="first_card_marginTop">12dp</dimen>
+    <dimen name="first_card_marginTop">16dp</dimen>
 
     <!-- Elevation of an ExpandingEntryCard, for the sake of shadow casting -->
     <dimen name="expanding_entry_card_elevation">0dp</dimen>
     <!-- Elevation of the QuickContact's Toolbar, for the sake of shadow casting -->
-    <dimen name="quick_contact_toolbar_elevation">4.5dp</dimen>
+    <dimen name="quick_contact_toolbar_elevation">0dp</dimen>
 
     <!-- Size of the title text for a ExpandingEntryCardView -->
     <dimen name="expanding_entry_card_title_text_size">16sp</dimen>
@@ -137,12 +137,12 @@
     <dimen name="expanding_entry_card_null_title_top_extra_padding">2dp</dimen>
 
     <!-- Height of the separator between entries in an ExpandingEntryCardView and contact editor. -->
-    <dimen name="divider_line_height">1dp</dimen>
+    <dimen name="divider_line_height">0dp</dimen>
 
     <!-- Dimensions for an entry in ExpandingEntryCardView -->
-    <dimen name="expanding_entry_card_item_padding_start">20dp</dimen>
-    <dimen name="expanding_entry_card_item_padding_end">8dp</dimen>
-    <dimen name="expanding_entry_card_item_padding_top">13dp</dimen>
+    <dimen name="expanding_entry_card_item_padding_start">16dp</dimen>
+    <dimen name="expanding_entry_card_item_padding_end">16dp</dimen>
+    <dimen name="expanding_entry_card_item_padding_top">16dp</dimen>
     <dimen name="expanding_entry_card_item_padding_bottom">16dp</dimen>
     <dimen name="expanding_entry_card_item_image_spacing">27dp</dimen>
 
@@ -168,12 +168,12 @@
 
     <dimen name="quickcontact_suggestion_card_icon_height">40dp</dimen>
     <dimen name="quickcontact_suggestion_card_icon_width">40dp</dimen>
-    <dimen name="quickcontact_suggestion_card_image_spacing">20dp</dimen>
+    <dimen name="quickcontact_suggestion_card_image_spacing">16dp</dimen>
     <dimen name="quickcontact_suggestion_card_layout_margin">8dp</dimen>
-    <dimen name="quickcontact_collapse_view_height">48dp</dimen>
+    <dimen name="quickcontact_collapse_view_height">66dp</dimen>
     <dimen name="quickcontact_collapse_icon_size">24dp</dimen>
     <dimen name="quickcontact_collapse_text_padding">12dp</dimen>
-    <dimen name="quickcontact_collapse_image_padding">20dp</dimen>
+    <dimen name="quickcontact_collapse_image_padding">16dp</dimen>
     <dimen name="quickcontact_expanding_help_text_size">14sp</dimen>
     <dimen name="quickcontact_expanding_button_right_padding">16dp</dimen>
     <dimen name="quickcontact_expanding_item_height">72dp</dimen>
@@ -184,15 +184,16 @@
     <dimen name="expanding_entry_card_item_icon_height">24dp</dimen>
     <dimen name="expanding_entry_card_item_icon_width">24dp</dimen>
 
-    <dimen name="contact_browser_list_item_padding_top_or_bottom">7dp</dimen>
+    <dimen name="contact_browser_list_item_padding_top_or_bottom">16dp</dimen>
 
-    <dimen name="contact_browser_list_item_height">56dp</dimen>
+    <!-- Includes the two 1dp insets on the card background. -->
+    <dimen name="contact_browser_list_item_height">66dp</dimen>
 
     <!-- Default activity margins, per the Android Material Design guidelines. -->
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
 
-    <dimen name="nav_new_badge_corners">3dp</dimen>
+    <dimen name="nav_new_badge_corners">28dp</dimen>
     <dimen name="nav_new_badge_vertical_pad">2dp</dimen>
     <dimen name="nav_new_badge_horizontal_pad">5dp</dimen>
     <dimen name="nav_new_badge_font_size">11sp</dimen>
@@ -219,7 +220,7 @@
     <dimen name="pull_to_refresh_distance">40dp</dimen>
 
     <!-- Elevation of contact list header -->
-    <dimen name="contact_list_header_elevation">2dp</dimen>
+    <dimen name="contact_list_header_elevation">0dp</dimen>
 
     <!-- Gap b/w image view and top of the screen in empty main view -->
     <dimen name="empty_home_view_image_offset">210dp</dimen>
@@ -261,11 +262,11 @@
     <dimen name="contact_tile_start_end_whitespace">16dip</dimen>
 
     <!-- For contact filter setting screens -->
-    <dimen name="contact_filter_left_margin">8dp</dimen>
+    <dimen name="contact_filter_left_margin">16dp</dimen>
     <dimen name="contact_filter_right_margin">16dip</dimen>
-    <dimen name="contact_filter_item_min_height">48dip</dimen>
+    <dimen name="contact_filter_item_min_height">66dp</dimen>
     <dimen name="contact_filter_icon_size">32dip</dimen>
-    <dimen name="contact_filter_list_item_height">56dp</dimen>
+    <dimen name="contact_filter_list_item_height">66dp</dimen>
     <dimen name="contact_filter_list_item_padding_start">16dp</dimen>
     <!-- contact_filter_indicator is the arrow in expandable list view -->
     <dimen name="contact_filter_indicator_padding_start">6dp</dimen>
@@ -287,7 +288,7 @@
     <dimen name="contact_browser_list_header_icon_size_alt">20dp</dimen>
     <dimen name="contact_browser_list_header_text_margin">10dp</dimen>
     <!-- Width of a contact list item section header. -->
-    <dimen name="contact_list_section_header_width">56dp</dimen>
+    <dimen name="contact_list_section_header_width">32dp</dimen>
 
     <!-- Size of the shortcut icon. 0dip means: use the system default -->
     <dimen name="shortcut_icon_size">0dip</dimen>
@@ -304,8 +305,8 @@
     <!-- contact browser list margins -->
     <dimen name="contact_browser_list_item_text_size">16sp</dimen>
     <dimen name="contact_browser_list_item_photo_size">40dp</dimen>
-    <dimen name="contact_browser_list_item_gap_between_image_and_text">15dp</dimen>
-    <dimen name="contact_browser_list_item_gap_between_indexer_and_image">16dp</dimen>
+    <dimen name="contact_browser_list_item_gap_between_image_and_text">16dp</dimen>
+    <dimen name="contact_browser_list_item_gap_between_indexer_and_image">0dp</dimen>
 
     <!-- Dimensions for contact letter tiles -->
     <item name="letter_to_tile_ratio" type="dimen">67%</item>
@@ -315,7 +316,7 @@
     <!-- Width of the floating action button -->
     <dimen name="floating_action_button_width">56dp</dimen>
     <!-- Z translation of the floating action button -->
-    <dimen name="floating_action_button_translation_z">8dp</dimen>
+    <dimen name="floating_action_button_translation_z">0dp</dimen>
     <!-- Padding to be applied to the bottom of lists to make space for the floating action
          button -->
     <dimen name="floating_action_button_list_bottom_padding">88dp</dimen>
@@ -325,18 +326,18 @@
     <dimen name="floating_action_button_margin_bottom">16dp</dimen>
 
     <!-- Size of text in tabs. -->
-    <dimen name="tab_elevation">2dp</dimen>
+    <dimen name="tab_elevation">0dp</dimen>
 
     <!-- Size of the icon (voice search, back arrow) in the search box. -->
-    <dimen name="search_box_icon_size">56dp</dimen>
+    <dimen name="search_box_icon_size">48dp</dimen>
     <!-- Size of the close icon.-->
-    <dimen name="search_box_close_icon_size">56dp</dimen>
+    <dimen name="search_box_close_icon_size">48dp</dimen>
     <!-- Padding around the close button. It's visible size without padding is 24dp. -->
-    <dimen name="search_box_close_icon_padding">16dp</dimen>
+    <dimen name="search_box_close_icon_padding">12dp</dimen>
     <!-- End margin of the back arrow icon in the search box -->
-    <dimen name="search_box_navigation_icon_margin">8dp</dimen>
+    <dimen name="search_box_navigation_icon_margin">0dp</dimen>
     <!-- Left margin of the text field in the search box. -->
-    <dimen name="search_box_text_left_margin">8dp</dimen>
+    <dimen name="search_box_text_left_margin">0dp</dimen>
     <!-- Search box text size -->
     <dimen name="search_text_size">16sp</dimen>
 
@@ -370,13 +371,13 @@
     <!-- The width of the drawer -->
     <dimen name="drawer_width">320dp</dimen>
     <!-- Minimum height of items in navigation drawer -->
-    <dimen name="drawer_item_fixed_height">48dp</dimen>
+    <dimen name="drawer_item_fixed_height">66dp</dimen>
     <!-- Side padding within the navigation drawer -->
     <dimen name="drawer_side_padding">16dp</dimen>
     <!-- Size of the icon in navigation drawer -->
     <dimen name="drawer_item_icon_size">32dp</dimen>
     <!-- The side margin of the item text in navigation drawer -->
-    <dimen name="drawer_item_text_margin">32dp</dimen>
+    <dimen name="drawer_item_text_margin">16dp</dimen>
     <!-- The height of the spacer in navigation drawer -->
     <dimen name="nav_drawer_spacer_height">8dp</dimen>
     <!-- Side padding within the navigation drawer -->

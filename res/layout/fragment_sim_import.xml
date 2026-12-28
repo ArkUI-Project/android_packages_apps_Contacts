@@ -29,7 +29,7 @@
             style="@style/LightToolbarStyle"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:elevation="3dp"
+            android:elevation="0dp"
             android:theme="@style/LightToolbarThemeOverlay"
             app:navigationContentDescription="@string/sim_import_cancel_content_description"
             app:navigationIcon="@drawable/quantum_ic_close_vd_theme_24"
@@ -37,7 +37,7 @@
 
             <Button
                 android:id="@+id/import_button"
-                style="@style/Widget.AppCompat.Button.Borderless"
+                style="@style/ContactsPillButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end|center_vertical"
@@ -53,9 +53,10 @@
             android:id="@+id/account_header_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?android:colorBackground"
+            android:background="@drawable/ark_single_row"
             android:focusable="true"
-            android:minHeight="48dp"
+            android:minHeight="66dp"
+            android:layout_marginHorizontal="16dp"
             android:orientation="horizontal"
             android:paddingEnd="@dimen/activity_horizontal_margin"
             android:paddingStart="@dimen/activity_horizontal_margin">
@@ -87,12 +88,12 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="5dp"
-                android:background="@null"
+                android:background="@drawable/ark_header_button"
                 android:clickable="true"
                 android:contentDescription="@string/show_more_content_description"
                 android:focusable="true"
-                android:minHeight="0dp"
-                android:minWidth="0dp"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
                 android:scaleType="center"
                 android:src="@drawable/quantum_ic_arrow_drop_down_vd_theme_24"
                 android:tint="?android:textColorSecondary"
@@ -105,10 +106,13 @@
 
             <ListView
                 android:id="@+id/list"
+                android:layout_marginHorizontal="16dp"
+                android:listSelector="@android:color/transparent"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:paddingTop="8dp"/>
+                android:layout_height="wrap_content"
+                android:background="@drawable/ark_group_outline"
+                android:clipToOutline="true"
+                android:layout_marginTop="8dp"/>
 
             <androidx.core.widget.ContentLoadingProgressBar
                 android:id="@+id/loading_progress"

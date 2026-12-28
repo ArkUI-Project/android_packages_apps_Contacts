@@ -14,6 +14,8 @@
         android:layout_height="@dimen/empty_view_image_height"
         android:scaleType="centerInside"
         android:adjustViewBounds="true"
+        android:tintMode="multiply"
+        android:tint="@color/ark_action"
         android:src="@drawable/home_empty"/>
 
     <TextView

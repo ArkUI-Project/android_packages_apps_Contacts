@@ -72,6 +72,7 @@ public class QuickContactImageView extends ImageView {
                 bitmapDrawable = (BitmapDrawable) getResources().getDrawable(
                         R.drawable.generic_business_white_540dp);
             }
+            bitmapDrawable.mutate().setTint(getResources().getColor(R.color.letter_tile_font_color));
         } else {
             throw new IllegalArgumentException("Does not support this type of drawable");
         }

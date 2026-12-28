@@ -128,6 +128,15 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         final ContactListItemView view = (ContactListItemView) itemView;
         view.setIsSectionHeaderEnabled(isSectionHeaderDisplayEnabled());
         bindWorkProfileIcon(view, partition);
+
+        // Recycled rows can move between a letter group and unindexed search results.
+        final Placement placement = isSectionHeaderDisplayEnabled() && partition == getIndexedPartition()
+                ? getItemPlacementInSection(position) : null;
+        final boolean first = cursor.isFirst() || (placement != null && placement.firstInSection);
+        final boolean last = cursor.isLast() || (placement != null && placement.lastInSection);
+        view.setBackgroundResource(first
+                ? (last ? R.drawable.ark_single_row : R.drawable.ark_first_row)
+                : (last ? R.drawable.ark_last_row : R.drawable.ark_row));
     }
 
     @Override

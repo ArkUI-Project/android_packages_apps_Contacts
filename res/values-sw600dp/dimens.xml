@@ -21,8 +21,8 @@
     <dimen name="editor_type_label_width">122dip</dimen>
     <dimen name="shortcut_icon_size">64dip</dimen>
     <dimen name="contact_browser_list_item_text_size">18sp</dimen>
-    <dimen name="contact_browser_list_item_gap_between_image_and_text">25dp</dimen>
-    <dimen name="contact_browser_list_item_gap_between_indexer_and_image">25dp</dimen>
+    <dimen name="contact_browser_list_item_gap_between_image_and_text">16dp</dimen>
+    <dimen name="contact_browser_list_item_gap_between_indexer_and_image">0dp</dimen>
     <dimen name="directory_header_extra_top_padding">0dp</dimen>
 
     <!-- Because the "join" screen has the vertical scroll bar on right,
@@ -56,7 +56,7 @@
     <dimen name="contact_browser_list_header_icon_right_margin">22dp</dimen>
     <dimen name="contact_browser_list_header_icon_right_margin_alt">24dp</dimen>
 
-    <dimen name="contact_filter_list_item_padding_start">24dp</dimen>
+    <dimen name="contact_filter_list_item_padding_start">16dp</dimen>
     <dimen name="contact_filter_left_margin">16dp</dimen>
 
     <!-- Right margin of the floating action button -->
@@ -65,5 +65,5 @@
     <dimen name="floating_action_button_margin_bottom">32dp</dimen>
 
     <!-- Side padding within the navigation drawer -->
-    <dimen name="drawer_side_padding">24dp</dimen>
+    <dimen name="drawer_side_padding">16dp</dimen>
 </resources>

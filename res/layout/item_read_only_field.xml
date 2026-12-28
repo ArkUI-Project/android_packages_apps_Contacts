@@ -20,7 +20,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:focusableInTouchMode="true"
-    android:layout_marginBottom="@dimen/editor_padding_between_read_only_editor_views"
+    android:minHeight="@dimen/editor_min_line_item_height"
+    android:background="@drawable/ark_row_surface"
+    android:paddingEnd="16dp"
+    android:paddingVertical="16dp"
     android:orientation="horizontal">
 
     <ImageView
@@ -40,7 +43,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="@dimen/editor_form_text_size"
-            android:textColor="?android:attr/textColorSecondary"
+            android:textColor="@color/ark_text"
             android:singleLine="true"
             android:textAlignment="viewStart"/>
 

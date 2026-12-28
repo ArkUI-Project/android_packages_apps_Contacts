@@ -17,12 +17,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="?android:attr/listPreferredItemHeight"
+    android:minHeight="@dimen/contact_filter_list_item_height"
     android:gravity="center_vertical"
     android:paddingLeft="@dimen/contact_filter_list_item_padding_start"
-    android:paddingRight="?android:attr/scrollbarSize"
+    android:paddingRight="@dimen/contact_filter_indicator_padding_end"
     android:paddingStart="@dimen/contact_filter_list_item_padding_start"
-    android:paddingEnd="?android:attr/scrollbarSize">
+    android:paddingEnd="@dimen/contact_filter_indicator_padding_end">
 
     <RelativeLayout
         android:layout_width="wrap_content"

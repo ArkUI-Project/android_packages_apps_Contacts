@@ -32,14 +32,38 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:listViewStyle">@style/ListViewStyle</item>
-        <!-- We need to use a light ripple behind ActionBar items in order for them to
-             be visible when using some of the darker ActionBar tints -->
         <item name="android:actionBarItemBackground">
             @drawable/item_background_material_borderless_dark
         </item>
     </style>
 
-    <style name="PeopleTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
+    <style name="ContactsPlatformTheme" parent="@android:style/Theme.Material.Light" />
+    <style name="ContactsPlatformDialog" parent="@android:style/Theme.Material.Light.Dialog" />
+    <style name="PeopleTheme" parent="PeopleThemeBase" />
+
+    <style name="PeopleThemeBase" parent="ContactsPlatformTheme">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/navigation_bar_bg</item>
+        <item name="android:windowLightStatusBar">@bool/ark_light_bars</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:colorBackground">@color/ark_page</item>
+        <item name="android:colorBackgroundFloating">@color/ark_card</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="android:textColorHint">@color/ark_secondary</item>
+        <item name="android:textColorTertiary">@color/ark_secondary</item>
+        <item name="android:colorControlNormal">@color/ark_secondary</item>
+        <item name="colorControlNormal">@color/ark_secondary</item>
+        <item name="android:colorControlActivated">@color/ark_primary</item>
+        <item name="android:colorControlHighlight">@color/ark_ripple</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/ark_circle_ripple</item>
+        <item name="android:actionBarSize">64dp</item>
+        <item name="android:actionModeBackground">@color/ark_page</item>
+        <item name="android:actionBarItemBackground">@drawable/ark_header_button</item>
+        <item name="android:actionMenuTextColor">@color/ark_primary</item>
         <item name="android:actionBarStyle">@style/ContactsActionBarStyle</item>
         <!-- Style for the overflow button in the actionbar. -->
         <item name="android:actionOverflowButtonStyle">@style/ContactsActionBarOverflowQP</item>
@@ -50,7 +74,7 @@
         <item name="android:listViewStyle">@style/ListViewStyle</item>
         <item name="android:windowBackground">@color/background_primary</item>
         <item name="android:colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="android:colorPrimary">@color/primary_color</item>
+        <item name="android:colorPrimary">@color/ark_page</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="android:alertDialogTheme">@style/ContactsAlertDialogTheme</item>
         <item name="list_item_height">@dimen/contact_browser_list_item_height</item>
@@ -58,11 +82,11 @@
         <item name="list_item_padding_top">
             @dimen/contact_browser_list_item_padding_top_or_bottom
         </item>
-        <item name="list_item_padding_right">32dp</item>
+        <item name="list_item_padding_right">16dp</item>
         <item name="list_item_padding_bottom">
             @dimen/contact_browser_list_item_padding_top_or_bottom
         </item>
-        <item name="list_item_padding_left">0dp</item>
+        <item name="list_item_padding_left">16dp</item>
         <item name="list_item_gap_between_image_and_text">
             @dimen/contact_browser_list_item_gap_between_image_and_text
         </item>
@@ -72,13 +96,13 @@
         <item name="list_item_photo_size">@dimen/contact_browser_list_item_photo_size</item>
         <item name="list_item_profile_photo_size">70dip</item>
         <item name="list_item_prefix_highlight_color">@color/people_app_theme_color</item>
-        <item name="list_item_background_color">@color/list_item_pinned_header_color</item>
+        <item name="activated_background">@android:color/transparent</item>
         <item name="list_item_header_text_color">@color/people_app_theme_color</item>
         <item name="list_item_header_text_size">14sp</item>
         <item name="list_item_header_height">30dip</item>
         <item name="list_item_header_text_indent">8dip</item>
-        <item name="contact_browser_list_padding_left">0dip</item>
-        <item name="contact_browser_list_padding_right">0dip</item>
+        <item name="contact_browser_list_padding_left">16dp</item>
+        <item name="contact_browser_list_padding_right">16dp</item>
         <item name="contact_browser_background">@color/background_primary</item>
         <item name="list_item_text_indent">@dimen/contact_browser_list_item_text_indent</item>
         <item name="list_item_text_offset_top">-2dp</item>
@@ -89,20 +113,49 @@
         <item name="android:popupMenuStyle">@style/PopupMenuStyle</item>
     </style>
 
-    <style name="LaunchScreenTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
+    <style name="LaunchScreenTheme" parent="PeopleActivityTheme">
         <item name="android:windowBackground">@drawable/quantum_launchscreen_contacts</item>
         <item name="colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="colorPrimary">@color/primary_color</item>
+        <item name="colorPrimary">@color/ark_page</item>
     </style>
 
     <style name="PeopleActivityTheme" parent="@style/PeopleThemeAppCompat">
-        <item name="android:forceDarkAllowed">true</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:listSelector">?android:attr/listChoiceBackgroundIndicator</item>
     </style>
 
-    <style name="PeopleThemeAppCompat" parent="Theme.AppCompat.Light.DarkActionBar">
+    <style name="PeopleThemeAppCompat" parent="PeopleThemeAppCompatBase" />
+
+    <style name="PeopleThemeAppCompatBase" parent="Theme.AppCompat.DayNight">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/navigation_bar_bg</item>
+        <item name="android:windowLightStatusBar">@bool/ark_light_bars</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:colorBackground">@color/ark_page</item>
+        <item name="android:colorBackgroundFloating">@color/ark_card</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="android:textColorHint">@color/ark_secondary</item>
+        <item name="android:textColorTertiary">@color/ark_secondary</item>
+        <item name="android:colorControlNormal">@color/ark_secondary</item>
+        <item name="colorControlNormal">@color/ark_secondary</item>
+        <item name="android:colorControlActivated">@color/ark_primary</item>
+        <item name="android:colorControlHighlight">@color/ark_ripple</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/ark_circle_ripple</item>
+        <item name="android:actionBarSize">64dp</item>
+        <item name="android:actionModeBackground">@color/ark_page</item>
+        <item name="android:actionBarItemBackground">@drawable/ark_header_button</item>
+        <item name="android:actionMenuTextColor">@color/ark_primary</item>
+        <item name="actionBarSize">64dp</item>
+        <item name="actionModeBackground">@color/ark_page</item>
+        <item name="actionBarItemBackground">@drawable/ark_header_button</item>
+        <item name="actionMenuTextColor">@color/ark_primary</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/ark_circle_ripple</item>
+        <item name="colorControlActivated">@color/ark_primary</item>
+        <item name="colorControlHighlight">@color/ark_ripple</item>
         <!-- Styles that require AppCompat compatibility, remember to update both sets -->
         <item name="android:actionBarStyle">@style/ContactsActionBarStyleAppCompat</item>
         <item name="actionBarStyle">@style/ContactsActionBarStyleAppCompat</item>
@@ -120,8 +173,8 @@
         <item name="android:windowBackground">@color/background_primary</item>
         <item name="android:colorPrimaryDark">@color/primary_color_dark</item>
         <item name="colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="android:colorPrimary">@color/primary_color</item>
-        <item name="colorPrimary">@color/primary_color</item>
+        <item name="android:colorPrimary">@color/ark_page</item>
+        <item name="colorPrimary">@color/ark_page</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="colorAccent">@color/primary_color</item>
         <item name="android:alertDialogTheme">@style/ContactsAlertDialogThemeAppCompat</item>
@@ -131,11 +184,11 @@
         <item name="list_item_padding_top">
             @dimen/contact_browser_list_item_padding_top_or_bottom
         </item>
-        <item name="list_item_padding_right">32dp</item>
+        <item name="list_item_padding_right">16dp</item>
         <item name="list_item_padding_bottom">
             @dimen/contact_browser_list_item_padding_top_or_bottom
         </item>
-        <item name="list_item_padding_left">0dp</item>
+        <item name="list_item_padding_left">16dp</item>
         <item name="list_item_gap_between_image_and_text">
             @dimen/contact_browser_list_item_gap_between_image_and_text
         </item>
@@ -148,13 +201,13 @@
         <item name="list_item_photo_size">@dimen/contact_browser_list_item_photo_size</item>
         <item name="list_item_profile_photo_size">70dip</item>
         <item name="list_item_prefix_highlight_color">@color/people_app_theme_color</item>
-        <item name="list_item_background_color">@color/list_item_pinned_header_color</item>
+        <item name="activated_background">@android:color/transparent</item>
         <item name="list_item_header_text_color">@color/people_app_theme_color</item>
         <item name="list_item_header_text_size">14sp</item>
         <item name="list_item_header_height">30dip</item>
         <item name="list_item_header_text_indent">8dip</item>
-        <item name="contact_browser_list_padding_left">0dip</item>
-        <item name="contact_browser_list_padding_right">0dip</item>
+        <item name="contact_browser_list_padding_left">16dp</item>
+        <item name="contact_browser_list_padding_right">16dp</item>
         <item name="contact_browser_background">@color/background_primary</item>
         <item name="list_item_text_indent">@dimen/contact_browser_list_item_text_indent</item>
         <item name="list_item_text_offset_top">-2dp</item>
@@ -168,27 +221,29 @@
     </style>
 
     <style name="PopupMenuStyle" parent="@android:style/Widget.PopupMenu">
-        <item name="android:popupBackground">@android:color/white</item>
+        <item name="android:popupBackground">@drawable/ark_card</item>
     </style>
 
     <style name="PopupMenuStyleAppCompat" parent="Widget.AppCompat.PopupMenu">
-        <item name="android:popupBackground">@android:color/white</item>
+        <item name="android:popupBackground">@drawable/ark_card</item>
     </style>
 
     <style name="ContactsActionButtonStyle" parent="Widget.AppCompat.ActionButton">
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
+        <item name="android:background">@drawable/ark_header_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
     </style>
 
     <style name="DrawerArrowStyle" parent="Widget.AppCompat.DrawerArrowToggle">
         <item name="spinBars">false</item>
-        <item name="color">@android:color/white</item>
-        <item name="android:color">@android:color/white</item>
+        <item name="color">@color/ark_secondary</item>
+        <item name="android:color">@color/ark_secondary</item>
     </style>
 
-    <!-- Use the non-light style so that the up button & icons aren't black. If we use the
-         Light style, then it is impossible to tint the homeAsUp icon anything other than black -->
     <style name="ContactsActionBarStyle" parent="@android:style/Widget.Material.ActionBar">
+        <item name="android:elevation">0dp</item>
         <item name="android:background">@color/actionbar_background_color</item>
         <item name="android:titleTextStyle">@style/ContactsActionBarTitleText</item>
         <item name="android:backgroundStacked">@color/actionbar_background_color</item>
@@ -198,6 +253,8 @@
 
     <style name="ContactsActionBarStyleAppCompat"
         parent="@style/Widget.AppCompat.ActionBar.Solid">
+        <item name="android:elevation">0dp</item>
+        <item name="elevation">0dp</item>
         <!-- Styles that require AppCompat compatibility, remember to update both sets -->
         <item name="android:background">@color/actionbar_background_color</item>
         <item name="background">@color/actionbar_background_color</item>
@@ -219,12 +276,19 @@
     <!-- When this style was added, android:toolbarStyle was private. Therefore, this style
          must be directly applied to every toolbar -->
     <style name="ContactsToolbarStyle" parent="@style/Widget.AppCompat.Toolbar">
+        <item name="android:elevation">0dp</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextColor">@color/ark_text</item>
+        <item name="subtitleTextColor">@color/ark_secondary</item>
         <!-- Styles that require AppCompat compatibility, remember to update both sets -->
         <item name="android:titleTextAppearance">@style/ContactsActionBarTitleTextAppCompat</item>
         <item name="titleTextAppearance">@style/ContactsActionBarTitleTextAppCompat</item>
     </style>
 
     <style name="LightToolbarNavigationButtonStyle" parent="@style/Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">@drawable/ark_header_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:tint">?android:textColorSecondary</item>
     </style>
 
@@ -233,6 +297,8 @@
     </style>
 
     <style name="LightToolbarStyle" parent="@style/Widget.AppCompat.Toolbar">
+        <item name="android:elevation">0dp</item>
+        <item name="titleTextColor">@color/ark_text</item>
         <item name="android:background">@color/contextual_selection_bar_color</item>
         <item name="background">@color/contextual_selection_bar_color</item>
         <item name="android:titleTextAppearance">@style/ContactsActionBarTitleTextBlack</item>
@@ -242,12 +308,14 @@
     <!-- Text in the action bar at the top of the screen -->
     <style name="ContactsActionBarTitleText"
         parent="@android:style/TextAppearance.Material.Widget.ActionBar.Title">
-        <item name="android:textSize">20dp</item>
+        <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
+        <item name="android:textSize">28sp</item>
         <item name="android:textColor">@color/actionbar_text_color</item>
     </style>
 
     <style name="ContactsActionBarTitleTextAppCompat" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <item name="android:textSize">20dp</item>
+        <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
+        <item name="android:textSize">28sp</item>
         <item name="android:textColor">@color/actionbar_text_color</item>
     </style>
 
@@ -258,12 +326,18 @@
     <!-- Action bar overflow menu icon. -->
     <style name="ContactsActionBarOverflowQP"
         parent="Widget.AppCompat.Light.ActionButton.Overflow">
+        <item name="android:background">@drawable/ark_header_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:src">@drawable/quantum_ic_more_vert_vd_theme_24</item>
         <item name="android:tint">@color/action_bar_button_text_color</item>
     </style>
 
     <!-- Toolbar navigation button. -->
     <style name="ContactToolbarNavigationButtonStyle" parent="@style/Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">@drawable/ark_header_button</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
         <item name="android:tint">@color/action_bar_button_text_color</item>
     </style>
 
@@ -282,20 +356,22 @@
     <style name="NonPhoneActivityTheme" parent="@android:Theme.Translucent.NoTitleBar">
     </style>
 
-    <style name="NonPhoneDialogTheme" parent="@android:Theme.Material.Light.Dialog">
+    <style name="NonPhoneDialogTheme" parent="ContactsPlatformDialog">
     </style>
 
     <style name="ConfirmAddDetailDialogTheme" parent="@android:style/Theme.Material.Light.Dialog.MinWidth">
         <item name="android:windowCloseOnTouchOutside">true</item>
     </style>
 
-    <style name="SelectableItem" parent="@android:style/Theme.Material.Light">
-        <item name="android:background">?android:attr/selectableItemBackground</item>
+    <style name="SelectableItem">
+        <item name="android:background">@drawable/ark_row</item>
     </style>
 
     <style name="ExpandingEntryCardStyle">
         <item name="android:elevation">@dimen/expanding_entry_card_elevation</item>
-        <item name="android:background">@color/expanding_entry_card_background_color</item>
+        <item name="cardBackgroundColor">@color/ark_page</item>
+        <item name="cardCornerRadius">@dimen/expanding_entry_card_card_corner_radius</item>
+        <item name="cardElevation">@dimen/expanding_entry_card_elevation</item>
         <item name="android:layout_marginBottom">@dimen/expanding_entry_card_marginBottom</item>
         <item name="android:layout_marginEnd">@dimen/expanding_entry_card_marginStartEnd</item>
         <item name="android:layout_marginStart">@dimen/expanding_entry_card_marginStartEnd</item>
@@ -322,18 +398,28 @@
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:textColor">#363636</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/ark_text</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
     </style>
 
-    <!-- Inherit from Theme.Material.Light.Dialog instead of Theme.Material.Light.Dialog.Alert
-        since the Alert dialog is private. They are identical anyway. -->
-    <style name="ContactsAlertDialogTheme" parent="@android:style/Theme.Material.Light.Dialog">
+    <style name="ContactsAlertDialogTheme" parent="ContactsPlatformDialog">
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="android:colorBackgroundFloating">@color/ark_card</item>
+        <item name="android:textColorPrimary">@color/ark_text</item>
+        <item name="android:textColorSecondary">@color/ark_secondary</item>
+        <item name="android:textColorHint">@color/ark_secondary</item>
+        <item name="android:colorControlNormal">@color/ark_secondary</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="android:windowBackground">@drawable/dialog_background</item>
     </style>
 
-    <style name="ContactsAlertDialogThemeAppCompat" parent="Theme.AppCompat.Light.Dialog.MinWidth">
+    <style name="ContactsAlertDialogThemeAppCompat" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="android:colorBackgroundFloating">@color/ark_card</item>
+        <item name="android:textColorPrimary">@color/ark_text</item>
+        <item name="android:textColorSecondary">@color/ark_secondary</item>
+        <item name="android:textColorHint">@color/ark_secondary</item>
+        <item name="android:colorControlNormal">@color/ark_secondary</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="colorAccent">@color/primary_color</item>
         <item name="android:windowBackground">@drawable/dialog_background</item>
@@ -369,8 +455,8 @@
 
     <style name="AccountTypeNameStyle">
         <item name="android:textSize">10sp</item>
-        <item name="android:textColor">#363636</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/ark_text</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
     </style>
 
     <style name="NavigationDrawerMenuItemTextAppearance">
@@ -379,26 +465,30 @@
 
     <!-- Text style for empty states (no account view, empty label). -->
     <style name="EmptyStateTextStyle">
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">16dp</item>
         <item name="android:textSize">18sp</item>
-        <item name="android:textColor">#000000</item>
-        <item name="android:alpha">0.54</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/ark_secondary</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
     </style>
 
-    <!-- Button style for main contacts no account empty view. -->
-    <style name="NoAccountViewButtonStyle" parent="@style/Widget.AppCompat.Button.Borderless">
+    <style name="ContactsPillButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/ark_action_pill</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">@color/ark_on_action</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/primary_color</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textAllCaps">true</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
-    <!-- Add contacts button style for empty states. -->
-    <style name="AddContactsButtonStyle" parent="@style/Widget.AppCompat.Button.Borderless">
+    <style name="NoAccountViewButtonStyle" parent="ContactsPillButton" />
+
+    <style name="AddContactsButtonStyle" parent="ContactsPillButton">
+        <item name="android:layout_marginTop">16dp</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/primary_color</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textAllCaps">true</item>
     </style>
 
     <style name="SectionHeaderStyle" parent="@android:style/TextAppearance.Large">
@@ -411,7 +501,7 @@
     <style name="DirectoryHeaderStyle" parent="@android:style/TextAppearance.Small">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/dialtacts_secondary_text_color</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
     </style>
 
     <!-- TextView style used for headers.
@@ -437,15 +527,17 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
 
     <style name="TextAppearanceMedium" parent="@android:style/TextAppearance.Medium">
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/ark_text</item>
     </style>
 
     <style name="TextAppearanceSmall" parent="@android:style/TextAppearance.Small">
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">#737373</item>
+        <item name="android:textColor">@color/ark_secondary_text</item>
     </style>
 
-    <style name="ListViewStyle" parent="@android:style/Widget.Material.Light.ListView">
+    <style name="ListViewStyle" parent="@android:style/Widget.Material.ListView">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
         <item name="android:overScrollMode">always</item>
     </style>
 
@@ -472,7 +564,13 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
         <item name="android:windowIsFloating">true</item>
     </style>
 
-    <style name="Theme.CallSubjectDialogTheme" parent="@android:style/Theme.Material.Light.Dialog">
+    <style name="Theme.CallSubjectDialogTheme" parent="ContactsPlatformDialog">
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+        <item name="android:colorBackgroundFloating">@color/ark_card</item>
+        <item name="android:textColorPrimary">@color/ark_text</item>
+        <item name="android:textColorSecondary">@color/ark_secondary</item>
+        <item name="android:textColorHint">@color/ark_secondary</item>
+        <item name="android:colorControlNormal">@color/ark_secondary</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
 
@@ -507,7 +605,6 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
         <item name="android:windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
-        <item name="android:listSelector">?android:attr/listChoiceBackgroundIndicator</item>
         <item name="android:windowAnimationStyle">@style/FullScreenDialogAnimationStyle</item>
     </style>
 
@@ -521,7 +618,8 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
     <!-- Style for item in navigation drawer -->
     <style name="DrawerItemStyle">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">@dimen/drawer_item_fixed_height</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/drawer_item_fixed_height</item>
         <item name="android:layout_gravity">center_vertical</item>
         <item name="android:background">@drawable/drawer_item_background</item>
         <item name="android:orientation">horizontal</item>
@@ -553,7 +651,7 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
     </style>
 
     <style name="DrawerTextStyle">
-        <item name="android:fontFamily" tools:ignore="NewApi">sans-serif-medium</item>
+        <item name="android:fontFamily" tools:ignore="NewApi">@*android:string/config_bodyFontFamily</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:layout_gravity">center_vertical</item>
         <item name="android:textSize">14sp</item>
@@ -562,13 +660,13 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
     </style>
 
     <style name="DrawerItemTextActiveStyle">
-        <item name="android:textColor">@color/primary_color</item>
+        <item name="android:textColor">@color/ark_on_selected</item>
         <item name="android:textStyle">bold</item>
     </style>
 
     <style name="DrawerItemTextInactiveStyle">
         <item name="android:textColor">@color/quantum_black_text</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textStyle">normal</item>
     </style>
 
     <style name="DrawerHeaderTextStyle" parent="DrawerTextStyle">

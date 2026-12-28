@@ -28,6 +28,7 @@
     <LinearLayout
         android:layout_height="wrap_content"
         android:layout_width="match_parent"
+        android:background="@color/ark_card"
         android:orientation="vertical">
 
         <TextView
@@ -104,6 +105,7 @@
 
                 <TextView
                     android:id="@+id/suggestion_for_contacts_number"
+                    android:textColor="@color/ark_secondary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textAppearance="?android:attr/textAppearanceSmall"
@@ -146,6 +148,10 @@
 
             <Button
                 android:id="@+id/cancel_button"
+                android:background="@drawable/ark_single_row"
+                android:backgroundTint="@null"
+                android:textColor="@color/ark_primary"
+                android:paddingHorizontal="16dp"
                 style="?android:attr/buttonBarButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -153,6 +159,11 @@
 
             <Button
                 android:id="@+id/link_button"
+                android:background="@drawable/ark_action_pill"
+                android:backgroundTint="@null"
+                android:stateListAnimator="@null"
+                android:textColor="@color/ark_on_action"
+                android:paddingHorizontal="16dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:lines="1"

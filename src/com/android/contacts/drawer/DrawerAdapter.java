@@ -219,7 +219,25 @@ public class DrawerAdapter extends BaseAdapter {
 
     @Override
     public View getView(int position, View view, ViewGroup viewGroup) {
-        final BaseDrawerItem drawerItem = getItem(position);
+        final View row = bindDrawerItem(getItem(position), view, viewGroup);
+        if (!isSectionBoundary(position)) {
+            final boolean first = isSectionBoundary(position - 1);
+            final boolean last = isSectionBoundary(position + 1);
+            row.setBackgroundResource(first
+                    ? (last ? R.drawable.drawer_item_background : R.drawable.ark_first_row)
+                    : (last ? R.drawable.ark_last_row : R.drawable.ark_row));
+        }
+        return row;
+    }
+
+    private boolean isSectionBoundary(int position) {
+        if (position < 0 || position >= getCount()) return true;
+        final int type = getItemViewType(position);
+        return type == VIEW_TYPE_HEADER_ITEM || type == VIEW_TYPE_NAV_DIVIDER
+                || type == VIEW_TYPE_NAV_SPACER;
+    }
+
+    private View bindDrawerItem(BaseDrawerItem drawerItem, View view, ViewGroup viewGroup) {
         switch (drawerItem.viewType) {
             case VIEW_TYPE_PROFILE_ENTRY:
                 return getProfileEntryView((ProfileEntryItem) drawerItem, view, viewGroup);

@@ -35,8 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clickable="true"
-            android:theme="@android:style/Theme.Material.Light.Dialog"
-            android:elevation="16dp"
+            android:elevation="0dp"
             android:layout_centerInParent="true"
             android:background="@drawable/dialog_background_material">
 
@@ -89,7 +88,8 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:layout_gravity="top"
-                android:textColor="@color/dialtacts_secondary_text_color"
+                android:textColor="@color/ark_text"
+                android:textColorHint="@color/ark_secondary"
                 android:textSize="@dimen/call_subject_dialog_secondary_text_size"
                 android:gravity="top"
                 android:background="@null"
@@ -125,8 +125,10 @@
 
                 <ImageView
                     android:id="@+id/history_button"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:padding="12dp"
+                    android:background="@drawable/ark_header_button"
                     android:src="@drawable/quantum_ic_history_vd_theme_24"
                     android:tint="@color/call_subject_history_icon"
                     android:layout_alignParentStart="true"
@@ -137,7 +139,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/send_and_call_button"
-                    android:textColor="@color/call_subject_button"
+                    android:layout_toEndOf="@id/history_button"
+                    android:layout_alignWithParentIfMissing="true"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="16dp"
+                    android:background="@drawable/ark_action_pill"
+                    android:backgroundTint="@color/call_subject_button"
+                    android:gravity="center"
+                    android:textColor="@color/ark_on_call"
                     android:textSize="@dimen/call_subject_dialog_secondary_text_size"
                     android:singleLine="true"
                     android:layout_alignParentEnd="true"
@@ -152,8 +162,11 @@
         android:layout_height="wrap_content"
         android:layout_width="match_parent"
         android:layout_below="@id/dialog_view"
-        android:background="@color/call_subject_history_background"
+        android:layout_marginHorizontal="16dp"
+        android:background="@drawable/ark_group_outline"
+        android:clipToOutline="true"
         android:divider="@null"
-        android:elevation="8dp" />
+        android:listSelector="@android:color/transparent"
+        android:elevation="0dp" />
 
 </LinearLayout>

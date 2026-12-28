@@ -13,7 +13,5 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-
-<!-- Based on the Theme.Material's default selectableItemBackgroundBorderless -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/ripple_material_dark" />
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ark_header_button" android:inset="0dp" />
